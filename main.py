@@ -150,6 +150,7 @@ def main() -> None:
 
         if choice == "1":
             rows, cols = input_size()
+            array = None
 
         elif choice == "2":
             if rows == 0 or cols == 0:
