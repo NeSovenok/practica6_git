@@ -16,10 +16,13 @@ Indices = List[Tuple[int, int]]
 Multiples = List[Tuple[int, int, int]]
 
 def print_array(array: Array) -> None:
-    """Вывести массив на экран с выравниванием по столбцам."""
-    for row in array:
-        print(" ".join(f"{num:4}" for num in row))
-
+    """Вывести массив на экран с индексами строк и столбцов."""
+    if not array:
+        return
+    cols = len(array[0])
+    print("    " + " ".join(f"{j:4}" for j in range(cols)))
+    for i, row in enumerate(array):
+        print(f"{i:2}: " + " ".join(f"{num:4}" for num in row))
 
 def print_main_menu() -> None:
     """Вывести главное меню программы."""
@@ -29,7 +32,6 @@ def print_main_menu() -> None:
     print("3. Просмотр массива")
     print("4. Выполнение функций")
     print("5. Выход")
-
 
 def print_functions_menu() -> None:
     """Вывести меню выбора функций."""
@@ -52,7 +54,6 @@ def find_negative_indices(array: Array) -> Indices:
 
     return indices
 
-
 def find_multiples_of_five(array: Array) -> Multiples:
     """Найти числа, кратные пяти, и их индексы."""
     result = []
@@ -63,7 +64,6 @@ def find_multiples_of_five(array: Array) -> Multiples:
                 result.append((value, i, j))
 
     return result
-
 
 def count_positive_above_diagonal(array: Array) -> int:
     """Подсчитать положительные элементы выше главной диагонали."""
@@ -76,7 +76,6 @@ def count_positive_above_diagonal(array: Array) -> int:
 
     return count
 
-
 def swap_first_last_columns(array: Array) -> Array:
     """Поменять местами первый и последний столбцы."""
     result = [row.copy() for row in array]
@@ -86,7 +85,6 @@ def swap_first_last_columns(array: Array) -> Array:
             row[0], row[-1] = row[-1], row[0]
 
     return result
-
 
 def sum_positive_rows_without_zeros(array: Array) -> int:
     """Сумма положительных элементов строк без нулей."""
@@ -113,7 +111,6 @@ def input_size() -> Tuple[int, int]:
         except ValueError:
             print("Ошибка: введите целое число.")
 
-
 def create_array_manual(rows: int, cols: int) -> Array:
     """Создать массив ручным вводом."""
     new_array: Array = []
@@ -129,7 +126,6 @@ def create_array_manual(rows: int, cols: int) -> Array:
                     print("Ошибка: введите целое число.")
         new_array.append(row)
     return new_array
-
 
 def create_array_auto(rows: int, cols: int) -> Array:
     """Создать массив автоматически (случайные числа от RANDOM_MIN до RANDOM_MAX)."""
@@ -231,8 +227,11 @@ def main() -> None:
                     print("Ошибка: неверный пункт меню.")
 
         elif choice == "5":
-            print("Выход из программы.")
-            break
+            confirm = input("Вы уверены, что хотите выйти? (y/n): ").lower()
+            if confirm in ("y", "yes", "д", "да"):
+                print("Выход из программы.")
+                break
+            print("Возврат в меню.")
 
         else:
             print("Ошибка: выберите число от 1 до 5.")
